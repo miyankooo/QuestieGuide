@@ -4,19 +4,17 @@
 
 Questie's quest data as a leveling guide, no Questie needed: every quest you can pick up now, and the best zone to go next.
 
-- **Lists** every quest you can pick up now, by zone
-- **Rates** each zone by the XP of one trip
-- **Pins** quest givers on the map, so the arrow leads there
+- Lists every quest you can pick up now, by zone
+- Rates each zone by the XP of one trip
+- Pins quest givers on the map, so the arrow leads there
 
 ## Why use it
 
-- **Questie's data, no Questie.** It reads QuestieDB, Questie's quest database, which the CurseForge app installs with it.
-- **Know where to go next.** A Next banner names the best zone for your next trip.
-- **XP that adds up.** Trip XP includes follow-up quests that unlock along the way.
+- Questie's data, no Questie. It reads QuestieDB, Questie's quest database.
+- Know where to go next. A Next banner names the best zone for your next trip.
+- XP that adds up. Trip XP includes follow-up quests that unlock along the way.
 
-## Features
-
-### Quest list
+## Quest list
 
 - Each zone shows its quest count and trip XP
 - Each quest shows only the status that matters, such as In Questlog or Missing Pre-Quest
@@ -26,13 +24,13 @@ Questie's quest data as a leveling guide, no Questie needed: every quest you can
 - One Filter menu sets quest types, level range and sorting
 - Search for a quest, zone or NPC
 
-### Waypoints
+## Waypoints
 
 - Click a quest to set the game's own map pin at its giver. A chat line links the pin and opens the map there
 - Givers match your faction, and quests that start at an object, such as a wanted poster, are pinned too
 - Click a quest in your log to focus it, so the arrow leads to its objectives or turn-in
 
-### Hints
+## Hints
 
 - Item tooltips name the quests an item is for
 - A chat line points out new quests when you level up, and the quests a dungeon still holds when you enter it
@@ -40,7 +38,7 @@ Questie's quest data as a leveling guide, no Questie needed: every quest you can
 ## Quick start
 
 1. Open it with the minimap button, `/qg` or a key binding
-2. Read the **Next** banner, or press Current Zone
+2. Read the Next banner, or press Current Zone
 3. Click a quest to pin its giver
 4. Right-click a quest for Show on Map and Link in Chat, or Shift-click it to link it. Right-click a zone to show only that zone
 
@@ -50,7 +48,3 @@ Questie's quest data as a leveling guide, no Questie needed: every quest you can
 - `/qg reset` moves the window back to the center
 - `/qg intro` shows the welcome line and the tip again
 - `/qg help` lists the commands
-
-## Requirements
-
-- QuestieDB, which the CurseForge app installs with it. Questie itself is not needed
