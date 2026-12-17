@@ -115,19 +115,30 @@ local ADDON_ICON = "Interface\\Icons\\INV_Misc_Map02"
 
 local MAX_CHAIN_DEPTH = 12
 
--- The QuestieDB contract this guide is written against; RequireContract accepts a range, so additive QuestieDB releases keep working.
-local QUESTIE_DB_CONTRACT = 4
+-- The QuestieDB contract this guide is written against. GetLibQuestieDB accepts a range, so additive QuestieDB releases keep working.
+local QUESTIE_DB_CONTRACT = 6
+-- A QuestieDB before 1.1.12 has no GetLibQuestieDB, only its global. Contract 4 is the oldest with every table this guide reads.
+local QUESTIE_DB_LEGACY_CONTRACT = 4
 
 local QUESTIE_DB_MISSING = "QuestieDB is not loaded, so the quest list can't open. Enable QuestieDB in the AddOns list and reload."
 local QUESTIE_DB_UNSUPPORTED = "This QuestieDB version is not supported, so the quest list can't open. Update QuestieDB and Questie Guide."
 
 -- QuestieDB is a toc dependency, so it has loaded and applied its own corrections before this file runs. Returns the library, or nil and why the window stays closed.
 local function loadQuestDB()
-    local lib = _G.LibQuestieDB
-    if type(lib) ~= "table" then
-        return nil, QUESTIE_DB_MISSING
+    local lib
+    if GetLibQuestieDB then
+        -- Nil when QuestieDB refuses the contract, and QuestieDB then tells the player what to update.
+        lib = GetLibQuestieDB(QUESTIE_DB_CONTRACT, addonName)
+    else
+        lib = _G.LibQuestieDB
+        if type(lib) ~= "table" then
+            return nil, QUESTIE_DB_MISSING
+        end
+        if type(lib.RequireContract) ~= "function" or not lib.RequireContract(QUESTIE_DB_LEGACY_CONTRACT) then
+            lib = nil
+        end
     end
-    if type(lib.RequireContract) ~= "function" or not lib.RequireContract(QUESTIE_DB_CONTRACT) or type(lib.Support) ~= "table" then
+    if type(lib) ~= "table" or type(lib.Support) ~= "table" then
         return nil, QUESTIE_DB_UNSUPPORTED
     end
     for _, name in ipairs({ "Quest", "Npc", "Object", "Item" }) do
