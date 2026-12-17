@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/miyankooo/QuestieGuide/compare/v1.1.0...v1.1.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* get QuestieDB through GetLibQuestieDB with contract 6, reading the LibQuestieDB global only on a QuestieDB before 1.1.12 ([5b7aa31](https://github.com/miyankooo/QuestieGuide/commit/5b7aa31293194624d527b01baf6a5db162e165c2)), closes [#3](https://github.com/miyankooo/QuestieGuide/issues/3)
+
 ## [1.1.0](https://github.com/miyankooo/QuestieGuide/compare/v1.0.0...v1.1.0) (2026-11-19)
 
 
